@@ -1,0 +1,82 @@
+# Conda environment for the Spt6 UV-response analysis pipelines.
+#
+# VERSION PROVENANCE -- please read before relying on this file.
+#
+#   [CONFIRMED]  stated in the manuscript Methods and/or printed by a tool
+#                version banner in the contemporaneous analysis logs.
+#   [CAPTURED]   read directly from the analysis environment, and recorded in
+#                environment/tool_versions.txt and environment/sessionInfo.txt.
+#
+# There was no environment file in the original project tree; this one was
+# reconstructed by reading the scripts and then pinned against the live
+# environment. See PROVENANCE.md section B.
+#
+# One caveat on the R packages: sessionInfo() reports the environment as it
+# stands now. Versions corroborated by the Methods or by a logged banner are
+# marked [CONFIRMED]; the rest are marked [CAPTURED] and should be read as
+# "this is what the analysis environment holds", which for any package updated
+# since the analysis ran is an upper bound rather than an exact pin.
+
+name: spt6-uv
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+dependencies:
+  # ---- core language runtimes ------------------------------------------
+  - r-base=4.4.2            # [CAPTURED] sessionInfo.txt
+  - python=3.10.16          # [CAPTURED] tool_versions.txt
+
+  # ---- read processing and alignment -----------------------------------
+  - cutadapt=5.0            # [CONFIRMED] Methods; "This is cutadapt 5.0" in logs
+  - bowtie2=2.5.4           # [CONFIRMED] Methods; banner confirms bowtie2-align-s 2.5.4
+  - bedtools=2.31.1         # [CONFIRMED] Methods; banner confirms v2.31.1
+  - samtools=1.21           # [CAPTURED] tool_versions.txt
+  - ucsc-bedgraphtobigwig   # [CAPTURED] tool reports "v 2.10" (bbi version 4);
+                            #            conda package numbering differs from the
+                            #            UCSC tool version, so left unpinned
+  - deeptools=3.5.5         # [CAPTURED] provides bigwigAverage (absent in 3.5.1)
+
+  # ---- workflow engine --------------------------------------------------
+  - snakemake=7.32.4        # [CAPTURED] tool_versions.txt
+  - pandas                  # [CAPTURED] parses the sample sheets
+  - natsort                 # [CAPTURED] natural sort of sample names
+
+  # ---- R: differential expression and enrichment ------------------------
+  - bioconductor-deseq2=1.46.0          # [CONFIRMED] Methods; sessionInfo agrees
+  - bioconductor-clusterprofiler=4.14.6 # [CONFIRMED] Methods and logs; sessionInfo agrees
+  - bioconductor-org.sc.sgd.db=3.20.0                         # [CAPTURED]
+  - bioconductor-txdb.scerevisiae.ucsc.saccer3.sgdgene=3.2.2  # [CAPTURED]
+
+  # ---- R: genomic ranges and I/O ----------------------------------------
+  # All of these are Bioconductor 3.20 releases, the release that pairs with
+  # R 4.4.x. This was previously an inference from the DESeq2 and
+  # clusterProfiler versions; sessionInfo.txt now confirms it directly.
+  - bioconductor-genomicranges=1.58.0   # [CAPTURED]
+  - bioconductor-rtracklayer=1.66.0     # [CAPTURED]
+  - bioconductor-biostrings=2.74.1      # [CAPTURED]
+  - bioconductor-gviz=1.50.0            # [CAPTURED]
+  - bioconductor-brgenomics=1.17.1      # [CAPTURED] see note below
+
+  # ---- R: data handling and plotting ------------------------------------
+  - r-ggplot2=4.0.3          # [CAPTURED]
+  - r-ggrepel=0.9.8          # [CAPTURED]
+  - r-pheatmap=1.0.13        # [CAPTURED]
+  - r-data.table=1.17.8      # [CAPTURED]
+  - r-dplyr=1.2.1            # [CAPTURED]
+  - r-readr=2.2.0            # [CAPTURED]
+  - r-stringr=1.6.0          # [CAPTURED]
+  - r-scales=1.4.0           # [CAPTURED]
+  - r-rcolorbrewer=1.1_3     # [CAPTURED]
+  - r-gtable=0.3.6           # [CAPTURED]
+  - r-openxlsx=4.2.8.1       # [CAPTURED]
+
+# NOTE on BRGenomics: used by genome/Scripts/sigTSS_TTS_amend2_tx_PROseq.R to
+# convert the Booth et al. PRO-seq bigWigs to GRanges. It is a Bioconductor
+# package (BiocManager::install("BRGenomics")) and may not resolve from
+# bioconda under the name above -- install it from Bioconductor if conda fails.
+#
+# NOTE on the full dependency tree: environment/sessionInfo.txt lists all 163
+# R packages present in the analysis environment, including the transitive
+# dependencies not named here.

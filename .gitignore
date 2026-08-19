@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------------------
+# The GEO upload staging folder. It lives beside this directory and holds
+# ~155 GB of hard-linked FASTQ and tracks. Never commit it.
+# ---------------------------------------------------------------------------
+geo_upload/
+**/geo_upload/
+
+# Backups left by the patch scripts
+*.bak
+*.orig
+*.rej
+
+# ---------------------------------------------------------------------------
+# Pipeline inputs and outputs. This repository is code only; the data is at
+# GEO. These directories are created when the pipelines run.
+# ---------------------------------------------------------------------------
+fastq/
+trimmed_fastq/
+fastq_trimmed_50nt/
+Results/
+GW/
+logs/
+.snakemake/
+
+# Reference sequence and indexes (downloaded, not versioned)
+**/genome/Bowtie2_sacCer3_index/
+**/genome/Refs/
+*.fa
+*.fa.gz
+*.fasta
+*.gff
+*.gff.gz
+*.2bit
+*.bam
+*.bam.bai
+*.bw
+*.bedGraph
+*.bedGraph.gz
+
+# example_data/ is deliberately small and IS tracked — do not let the rules
+# above exclude it.
+!example_data/**
+
+# ---------------------------------------------------------------------------
+# Editor, OS and language cruft
+# ---------------------------------------------------------------------------
+.Rhistory
+.Rproj.user/
+.RData
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+desktop.ini
+.~lock.*#
+*~

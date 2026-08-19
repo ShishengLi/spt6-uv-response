@@ -1,0 +1,17 @@
+# Shell tool versions, read from the conda environment that produced the
+# published results. Captured with zenodo_prepare.sh.
+# Platform: Linux x86_64 (Ubuntu 20.04 LTS), conda-managed.
+#
+# Paths are omitted deliberately: this archive contains no absolute paths.
+
+cutadapt             5.0
+bowtie2              bowtie2-align-s version 2.5.4
+samtools             samtools 1.21
+bedtools             bedtools v2.31.1
+snakemake            7.32.4
+python               Python 3.10.16
+R                    R version 4.4.2 (2024-10-31) -- "Pile of Leaves"
+Rscript              Rscript (R) version 4.4.2 (2024-10-31)
+bedGraphToBigWig     bedGraphToBigWig v 2.10 - Convert a bedGraph file to bigWig format (bbi version: 4).
+bigWigAverage        NOT ON PATH in this environment
+bigwigAverage        bigwigAverage 3.5.5

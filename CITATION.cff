@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+title: Spt6 UV-response analysis code
+message: >-
+  If you use this software, please cite both the software archive and the
+  associated paper.
+type: software
+authors:
+  - family-names: Holmberg
+    given-names: Hannah
+  - family-names: Gong
+    given-names: Wenzhi
+  - family-names: Lu
+    given-names: Cheng
+  - family-names: Li
+    given-names: Shisheng
+    email: shli@lsu.edu
+    affiliation: >-
+      Department of Comparative Biomedical Sciences, School of Veterinary
+      Medicine, Louisiana State University, Baton Rouge, LA 70803, USA
+abstract: >-
+  Snakemake pipelines and R scripts for the 3' mRNA-seq and genome-wide
+  CPD-seq analyses reported in "Dual Roles of Spt6 in Coordinating the
+  Transcriptional UV Stress Response and Constraining Nucleotide Excision
+  Repair". Covers read trimming and alignment, 3'-end and CPD-site counting,
+  TCR and GGR normalisation, bin aggregation, differential expression,
+  enrichment analysis, and generation of the tracks deposited at GEO.
+keywords:
+  - Spt6
+  - nucleotide excision repair
+  - CPD-seq
+  - transcription-coupled repair
+  - global genome repair
+  - 3' mRNA-seq
+  - Saccharomyces cerevisiae
+  - Snakemake
+license: MIT
+preferred-citation:
+  type: article
+  title: >-
+    Dual Roles of Spt6 in Coordinating the Transcriptional UV Stress Response
+    and Constraining Nucleotide Excision Repair
+  authors:
+    - family-names: Holmberg
+      given-names: Hannah
+    - family-names: Gong
+      given-names: Wenzhi
+    - family-names: Lu
+      given-names: Cheng
+    - family-names: Li
+      given-names: Shisheng
+  journal: Nucleic Acids Research
+  year: 2026
