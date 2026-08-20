@@ -34,6 +34,7 @@ keywords:
   - Saccharomyces cerevisiae
   - Snakemake
 license: MIT
+repository-code: 'https://github.com/ShishengLi/spt6-uv-response'
 preferred-citation:
   type: article
   title: >-
