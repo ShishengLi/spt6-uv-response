@@ -43,7 +43,7 @@ Cite both the paper and this code archive.
 **Code**
 
 > Holmberg, H., Gong, W., Lu, C. and Li, S. Spt6 UV-response analysis code.
-> Zenodo. `[TO BE SUPPLIED: Zenodo DOI]`
+> Zenodo. `[DOI 10.5281/zenodo.22019648.]`
 
 ## 3. The two pipelines
 
