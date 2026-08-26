@@ -1,5 +1,7 @@
 # Spt6 UV-response analysis code
 
+[![DOI](https://zenodo.org/badge/1340129595.svg)](https://doi.org/10.5281/zenodo.22019648)
+
 Analysis code for **"Dual Roles of Spt6 in Coordinating the Transcriptional UV
 Stress Response and Constraining Nucleotide Excision Repair"** (Holmberg,
 Gong, Lu and Li), submitted to *Nucleic Acids Research*.
@@ -43,7 +45,12 @@ Cite both the paper and this code archive.
 **Code**
 
 > Holmberg, H., Gong, W., Lu, C. and Li, S. Spt6 UV-response analysis code.
-> Zenodo. `[DOI 10.5281/zenodo.22019648.]`
+> Zenodo. https://doi.org/10.5281/zenodo.22019648
+
+That is the concept DOI: it always resolves to the most recent version of this
+archive, and it is the DOI cited in the paper. Each release additionally has its
+own version DOI, shown on its Zenodo record, if you need to pin an exact
+version.
 
 ## 3. The two pipelines
 
@@ -303,18 +310,16 @@ and are not shipped here.
 
 Raw and processed sequencing data:
 
-- 3′ mRNA-seq — `[TO BE SUPPLIED: GEO accession]`
-- GW-CPD-seq — `[TO BE SUPPLIED: GEO accession]`
+- 3′ mRNA-seq — **GSE345054**
+- GW-CPD-seq — **GSE344525**
 
 Public datasets reanalysed here: GSE39128 (TIF-seq), GSE25107 (NET-seq),
 GSE76142 (PRO-seq).
-
-> **Note:** the accession currently printed in the manuscript's Data
-> Availability statement (PRJNA1026133) belongs to a **different study** and
-> must be replaced. See `../DATA_AVAILABILITY.md`.
 
 ## 11. Contact
 
 Shisheng Li — shli@lsu.edu
 Department of Comparative Biomedical Sciences, School of Veterinary Medicine,
 Louisiana State University, Baton Rouge, LA 70803, USA
+
+
